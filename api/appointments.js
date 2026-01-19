@@ -860,7 +860,7 @@ function boolish(v) {
   return false;
 }
 
-async function sbGetOne(sb, table, matchCol, matchVal, cols = "id,airtable_id,name,label") {
+async function sbGetOne(sb, table, matchCol, matchVal, cols = "id,airtable_id") {
   const { data, error } = await sb.from(table).select(cols).eq(matchCol, matchVal).maybeSingle();
   if (error) {
     const err = new Error(`supabase_${table}_lookup_failed: ${error.message}`);
@@ -1583,7 +1583,7 @@ export default async function handler(req, res) {
       const resolveUuidByAirtable = async (table, airtableId) => {
         const s = norm(airtableId);
         if (!s) return "";
-        const row = await sbGetOne(sb, table, "airtable_id", s, "id,airtable_id,name,label");
+        const row = await sbGetOne(sb, table, "airtable_id", s, "id,airtable_id");
         return row?.id || "";
       };
 
